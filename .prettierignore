@@ -1,9 +1,9 @@
 node_modules
 dist
 src/content/docs
-apps/site/src/content/docs
-apps/site/public/preview
-apps/site/public/downloads
+site/src/content/docs
+site/public/preview
+site/public/downloads
 **/*.png
 **/*.wav
 **/*.txt

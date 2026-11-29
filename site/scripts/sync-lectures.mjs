@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * ROOT(apps/site) 配下のマークダウンから frontmatter に `docs: true` を持つものだけを
+ * リポジトリルート配下のマークダウンから frontmatter に `docs: true` を持つものだけを
  * 拾い、src/content/docs/ 配下のサイトページを生成する。
  *
- * 採用される source/destination の対応 (規約。パスは ROOT=apps/site 相対):
+ * 採用される source/destination の対応 (規約。パスは ROOT=リポジトリルート相対):
  *   README.md                       → docs/index.md             (/)
  *   sections/README.md              → docs/getting-started.md   (/getting-started/)
  *   sections/<name>.md              → docs/<name>.md            (/<name>/)        例: DOCKER.md → /docker/
@@ -256,17 +256,9 @@ function deriveDestination(srcRel) {
 }
 
 async function findPublishableMarkdown() {
-  // ROOT(apps/site) 直下のアプリ・生成物ディレクトリは走査しない。
+  // リポジトリルート直下のアプリ・サイト・生成物ディレクトリは走査しない。
   // 対象は実質 README.md と sections/** のみ。
-  const SKIP_TOP = new Set([
-    'node_modules',
-    '.git',
-    'src',
-    'scripts',
-    'public',
-    'dist',
-    '.astro',
-  ]);
+  const SKIP_TOP = new Set(['node_modules', '.git', 'site', 'apps', '.claude', 'tools']);
   const it = glob('**/*.md', {
     cwd: ROOT,
     exclude: (rel) => {

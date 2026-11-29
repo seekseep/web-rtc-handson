@@ -1,22 +1,40 @@
-# web-rtc-handson
+---
+docs: true
+title: リアルタイムお絵かきハンズオン
+---
 
-PeerJS（WebRTC）でブラウザ同士を直接つなぎ、**2 つの端末でいっしょに絵を描けるツール**を段階的に作るハンズオン教材です。「ボタンを押したら相手の画面が光る」ところから始めて、リアルタイムお絵かきまで組み立てます。作ったものは Netlify にドラッグ&ドロップで公開し、実際に自分のスマホと PC の 2 台で動かします。
+# リアルタイムお絵かきハンズオン
 
-## 構成
+PeerJS を使って**ブラウザ同士を直接つなぎ**、2 つの端末でいっしょに絵を描けるツールを作る教材です。
+手を動かしてコードを組み立てながら進めます。
 
-- **教材サイト本体**: [`apps/site/`](./apps/site/) — Astro + Starlight 製。教材ソース（`apps/site/README.md`・`apps/site/sections/`）から静的サイトを生成します。教材の読み方・目次は [apps/site/README.md](./apps/site/README.md) を参照。
-- **完成サンプル**: [`apps/light/`](./apps/light/)（ボタンで光る）と [`apps/draw/`](./apps/draw/)（リアルタイムお絵かき） — 教材のゴールになる 2 つの完成形。`index.html` を開けば動きます。それぞれ [`02-connect/06-deploy`](./apps/site/sections/02-connect/06-deploy/example/) と [`04-drawing/08-deploy`](./apps/site/sections/04-drawing/08-deploy/example/) の `example/` と同じ中身です。
-- **付録サンプル**: [`apps/battle/`](./apps/battle/)（色塗りバトル） — 同じ仕組みで作った 2 人対戦ゲーム。[`06-extra/02-battle`](./apps/site/sections/06-extra/02-battle/example/) の `example/` と同じ中身です。
+まず「ボタンを押したら、相手の画面の丸が光る」だけの小さなアプリでつなぎ方を覚え、
+それを Netlify に公開して自分の PC とスマホの 2 台で動かします。
+つながったところで、その裏で何が起きているのかを一度ていねいに見ます。
+そのあと同じ仕組みのまま、スタンプ・線・色・消しゴムを足してお絵かきツールに育てます。
+最後に、作れるようになったあと自分でアプリを作るときの流れを、実際にリリースしたアプリでたどります。
 
-## 開発
+サーバーは書きません。ブラウザだけで動きます。PeerJS 本体は CDN（cdnjs）から読み込むので、
+インストールも npm も使いません。
 
-```sh
-pnpm install
-pnpm dev
-```
+## 必要なもの
 
-`pnpm build` で `apps/site/dist/` に静的サイトを出力します。`main` への push で GitHub Actions（[.github/workflows/deploy-docs.yml](./.github/workflows/deploy-docs.yml)）が GitHub Pages にデプロイします。
+- パソコン（Windows / Mac どちらでも）とブラウザ（Chrome 推奨）
+- **もう 1 台の端末**（スマホでも、2 台目の PC でも、友達の PC でも可）
+- インターネットに接続できる環境
 
-## 公開先
+公開はフォルダをブラウザに落とすだけです（Netlify Drop）。ターミナルも Git も使いません。
 
-https://seekseep.github.io/web-rtc-handson/
+PeerJS Cloud は登録もキーも不要で使えます。
+
+## 過去のハンズオン
+
+これまでに公開したハンズオン教材です（新しい順）。気になるものがあれば、この教材のあとにどうぞ。
+
+- [パチンコ物理ゲームハンズオン](https://seekseep.github.io/slingshot-game-handson/)（2026-07）— Phaser 3 + Matter.js。鳥を飛ばして構造物を崩すアングリーバード風ゲームを作ります。
+- [スイカゲーム風パズルハンズオン](https://seekseep.github.io/physics-based-game-handson/)（2026-07）— Phaser 3 + Matter.js。落として合体させる物理パズルを作ります。
+- [Cloudflare 公開・運用ハンズオン](https://seekseep.github.io/cloudflare-introduction-handson/)（2026-06）— Cloudflare の無料プランで、作ったアプリを公開して運用するところまで。
+- [AI Webapp Security ハンズオン 2026](https://seekseep.github.io/ai-webapp-security-handson-2026/)（2026-05）— 意図的に問題を仕込んだ Web アプリで、セキュリティとパフォーマンスを体験しながら直します。
+- [シミュレーションゲーム作成ハンズオン 2026](https://github.com/seekseep/simulation-game-handson-2026)（2026-01）— 3D グラフィックス・API・データベース・AI を組み合わせて、単語を教えると話す動物キャラクターを作ります。
+- [AI お絵描きハンズオン](https://github.com/seekseep/ai-drawing-handson)（2025-12）— HTML / CSS / JavaScript の基礎から、Canvas API を使ったお絵描きアプリまで。
+- [Web アプリ開発の基本を学ぶハンズオン 2025](https://github.com/seekseep/webapp-handson-2025)（2025-02）— React でクライアント、Hono で Web API を作ります。
