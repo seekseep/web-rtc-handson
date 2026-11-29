@@ -16,6 +16,12 @@ title: ライトをもう 1 つ増やす
 
 > **今回さわる `app/`:** `index.html` に丸とボタンを追加、`main.js` に処理を追加
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 丸を 2 つに増やす
 
 丸をそれぞれ `<div>` で包んで、下に名前を付けます。ボタンも 1 つ足します。
@@ -104,4 +110,10 @@ peerLightButton.addEventListener('click', function () {
 だから練習用のボタンは、次の節でお役御免になります。
 押す係が、あなたから相手に移るからです。
 
-::codeview{defaultFile="index.html"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

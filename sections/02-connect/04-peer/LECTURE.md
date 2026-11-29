@@ -20,6 +20,12 @@ PeerJS では、おたがいを**名前**で呼び合います。この名前を
 > **今回さわる `app/`:** `index.html` に PeerJS の読み込み・ボタン・状態表示を追加、`style.css` を少し追加、`main.js` を書き足し、
 > 練習用のボタンを 2 つのファイルから削除
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## その前に — WebRTC と PeerJS
 
 ブラウザ同士を直接つなぐ仕組みが **WebRTC**（Web Real-Time Communication）です。
@@ -142,22 +148,7 @@ _図: 挨拶を送ると、名前が返ってくる。_
 
 `style.css` にも、ボタンを少し大きくする指定を足しておきます。
 
-:::code[`style.css`（`body { ... }` の下）]{filepath=style.css offset=20}
-
-```css
-input,
-button {
-  font-size: 16px;
-  padding: 8px 12px;
-}
-
-/* 状態表示の上下の余白を消して、せまい画面でもはみ出さないようにする */
-#status {
-  margin: 0;
-}
-```
-
-:::
+::diff[`style.css`（`body { ... }` の下）]{file="example/style.css"}
 
 `input` は次の節ではまだ出てきませんが、[06 節](../06-deploy/LECTURE.md) で足すので先に書いておきます。
 `#status` は `<p>` なので上下に余白が付きます。これを消しておくと、せまい画面でも画面に収まります。
@@ -377,4 +368,10 @@ _図: 役割が違うのは最初だけ。つながったあとは、どちら�
 「ひからせる」を押しても、相手の丸は灰色のままです。
 通り道はできましたが、**まだ何も流していない**からです。次の節でデータを流します。
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

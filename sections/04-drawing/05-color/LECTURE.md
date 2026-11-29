@@ -15,6 +15,12 @@ title: 色を変える
 > **今回さわる `app/`:** `index.html` に色ボタン、`style.css` に色ボタンの見た目、
 > `main.js` に選んだ色を覚える処理
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 色ボタンを足す
 
 :::code[`index.html` の `.tools` の中（ペンとスタンプのあいだ）]{filepath=index.html offset=21 newOffset=22}
@@ -36,20 +42,7 @@ CSS に `.color-red { background: ... }` のような定義を増やす必要が
 
 ## 色ボタンの形を整える
 
-:::code[`style.css`（`input, button { ... }` の下）]{filepath=style.css offset=29 newOffset=29}
-
-```diff
-+ .color {
-+   width: 32px;
-+   height: 32px;
-+   padding: 0;
-+   border: 2px solid #fff;
-+   border-radius: 50%;
-+   /* 色そのものは data-color から JavaScript で流し込む */
-+ }
-```
-
-:::
+::diff[`style.css`（`input, button { ... }` の下）]{file="example/style.css"}
 
 ## いま選んでいる色を覚える
 
@@ -141,4 +134,10 @@ _図: 「見た目に必要な情報は、すべて指示に入れる」。_
 
 ::preview[こちらで「へやにはいる」]{height="560"}
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

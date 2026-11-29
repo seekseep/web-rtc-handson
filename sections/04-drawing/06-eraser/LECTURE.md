@@ -14,6 +14,12 @@ title: けしごむ
 
 > **今回さわる `app/`:** `index.html` にボタン 1 つ、`main.js` の 2 行を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## けしごむは「白い太いペン」
 
 キャンバスの背景は白（`#ffffff`）です。
@@ -66,24 +72,7 @@ document.querySelectorAll('.tool').forEach(function (button) {
 
 あとは、線を引くときの色と太さを道具によって切り替えるだけです。
 
-:::code[`main.js` の `pointermove` の中]{filepath=main.js offset=152 newOffset=152}
-
-```diff
-    draw({
-      type: 'line',
-      x1: last.x,
-      y1: last.y,
-      x2: pos.x,
-      y2: pos.y,
--     color: color,
--     width: 4,
-+     // けしごむは「背景と同じ白い色で、太く描くペン」として作る
-+     color: tool === 'eraser' ? '#ffffff' : color,
-+     width: tool === 'eraser' ? 40 : 4,
-    });
-```
-
-:::
+::diff[`main.js` の `pointermove` の中]{file="example/main.js"}
 
 `条件 ? A : B` は三項演算子です。「条件が成り立てば A、そうでなければ B」を 1 行で書けます。
 
@@ -127,4 +116,10 @@ if (tool === 'eraser') {
 
 次の節で、「ぜんぶ消す」ボタンを足します。
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

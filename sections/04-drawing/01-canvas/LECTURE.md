@@ -33,33 +33,7 @@ app/
 
 ## index.html — 画面の骨組み
 
-:::code[`app/index.html`（全文）]{filepath=index.html offset=1}
-
-```html
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>キャンバスとスタンプ</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="main.js" defer></script>
-  </head>
-  <body>
-    <div class="tools">
-      <button class="stamp selected" data-stamp="🐱">🐱</button>
-      <button class="stamp" data-stamp="🌸">🌸</button>
-      <button class="stamp" data-stamp="⭐">⭐</button>
-    </div>
-
-    <div class="stage">
-      <canvas id="canvas" width="800" height="600"></canvas>
-    </div>
-  </body>
-</html>
-```
-
-:::
+::diff{file="example/index.html" from="none"}
 
 - `data-stamp="🐱"` … `data-` で始まる属性は、自由に付けられる**入れ物**です。
   JavaScript から `button.dataset.stamp` で取り出せます。
@@ -71,59 +45,7 @@ app/
 
 ## style.css — 見た目
 
-:::code[`app/style.css`（全文）]{filepath=style.css offset=1}
-
-```css
-body {
-  box-sizing: border-box;
-  /* 画面（iframe やスマホ）の高さぴったりに収めて、ページごと縦スクロールしないようにする */
-  height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 16px;
-  font-family: sans-serif;
-  background: #222;
-  color: #fff;
-}
-
-.tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-button {
-  font-size: 16px;
-  padding: 6px 10px;
-}
-
-/* いま選んでいる道具・色が分かるようにする */
-.selected {
-  outline: 3px solid #ffd60a;
-}
-
-/* キャンバスを置く場所。上のバーを引いた残りの高さを、ここが全部使う */
-.stage {
-  flex: 1;
-  /* flex の中身は既定では縮まないので、縮んでよいことを伝える */
-  min-height: 0;
-}
-
-canvas {
-  display: block;
-  background: #fff;
-  border-radius: 8px;
-  /* 実際の解像度は 800x600 のまま、あいている場所に収まる大きさで表示する。
-     こうすると、どの端末でも同じ座標で絵を共有できて、画面もスクロールしない。 */
-  max-width: 100%;
-  max-height: 100%;
-}
-```
-
-:::
+::diff{file="example/style.css" from="none"}
 
 - `body` の `height: 100dvh` と `display: flex` … 画面の高さぴったりの縦並びにします
   （`dvh` はスマホのアドレスバーを除いた実際の高さです）
@@ -289,4 +211,10 @@ clearCanvas();
 ここまでは、いつもの Web ページと何も変わりません。
 次の節で、02 章で書いたつなぐコードを持ってきて、**相手とつなぎます**。
 
-::codeview{defaultFile="main.js" base="none"}
+## この節を終えたときのディレクトリ
+
+::tree{from="none"}
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

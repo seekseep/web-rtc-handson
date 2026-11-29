@@ -15,6 +15,12 @@ title: 相手のカーソルを表示する
 
 > **今回さわる `app/`:** 3 ファイルとも少しずつ
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## カーソルは「絵」ではない
 
 いままで送ってきた指示は、ぜんぶ**キャンバスに残るもの**でした。
@@ -36,16 +42,7 @@ _図: 同じ通り道（`conn`）を使うが、通す前の扱いが違う。_
 
 キャンバスの上に重ねるので、両方を包む枠を用意します。
 
-:::code[`index.html` の `.stage`（`<canvas>` の下に 1 行足す）]{filepath=index.html offset=35}
-
-```html
-<div class="stage">
-  <canvas id="canvas" width="800" height="600"></canvas>
-  <div id="cursor"></div>
-</div>
-```
-
-:::
+::diff[`index.html` の `.stage`（`<canvas>` の下に 1 行足す）]{file="example/index.html"}
 
 キャンバスを包んでいる `.stage` は 04 章から使っているものです。
 ここに `position: relative` を足して、**中の `absolute` がこの枠を基準に動く**ようにします。
@@ -265,4 +262,10 @@ function sendCursor(pos) {
 「外に出た」の合図（`pos === null`）だけは、間引かずに必ず送ります。
 これを落とすと、相手の画面に丸が残ってしまいます。
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

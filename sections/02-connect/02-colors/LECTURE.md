@@ -14,24 +14,18 @@ title: 押すたびに色を変える
 
 > **今回さわる `app/`:** `main.js` のクリック処理だけ
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 色を毎回作る
 
 いままでは `'#ffd60a'` という**決まった色**を直接書いていました。
 これを、押されるたびに**その場で作る**形に変えます。
 
-:::code[`main.js` の `lightButton.addEventListener` の中]{filepath=main.js offset=5 newOffset=5}
-
-```diff
-  lightButton.addEventListener('click', function () {
--   myCircle.style.background = '#ffd60a';
-+   // 0〜359 のどれかの色相。押すたびに違う色になる。
-+   const color = 'hsl(' + Math.floor(Math.random() * 360) + ', 90%, 60%)';
-+
-+   myCircle.style.background = color;
-  });
-```
-
-:::
+::diff[`main.js` の `lightButton.addEventListener` の中]{file="example/main.js"}
 
 `const color = ...` をいったん変数に入れているのは、
 このあと**同じ色を相手にも送る**からです（[05 節](../05-send/LECTURE.md)）。
@@ -63,4 +57,10 @@ title: 押すたびに色を変える
 丸 1 つとボタン 1 つで、やりたいことはひととおりできました。
 次の節で、**ライトをもう 1 つ**増やします。
 
-::codeview{defaultFile="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::
