@@ -2,9 +2,10 @@
 # スキーマ: VERTICALITY（上に積む）
 # 自分が書くのはいちばん上だけ、実際に通信するのはいちばん下であることを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(880, 348)

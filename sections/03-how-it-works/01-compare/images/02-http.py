@@ -2,8 +2,9 @@
 # スキーマ: SOURCE-PATH-GOAL + CYCLE（ください → はい、これ の 1 往復）
 # 2 台が同じサーバーから同じページをもらう。ただし自分と相手のあいだには線が無い
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(960, 384)

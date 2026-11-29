@@ -2,9 +2,10 @@
 # スキーマ: COMPULSION（時間に押される）対 NEAR-FAR（いつでも離れられる）
 # 時間制限があると真剣にやるしかなく、電車でやめどきを選べないことを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(1000, 420)

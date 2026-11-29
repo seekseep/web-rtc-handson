@@ -21,7 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # バージョンは site/package.json の packageManager から読む。
+      # setup-node の cache: pnpm より先に pnpm を入れる必要がある。
+      # バージョンは site/package.json の packageManager から読む（既定は
+      # リポジトリルートの package.json を見るので package_json_file で指定する）。
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -30,7 +32,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
           cache-dependency-path: site/pnpm-lock.yaml
 
@@ -38,6 +40,7 @@ jobs:
         run: pnpm install --frozen-lockfile
         working-directory: site
 
+      # 本文に手で書いた :::code が example/ の実ファイルとずれていないか確かめる（このリポジトリで足したもの）
       - name: Check lectures
         run: pnpm run check-lectures
         working-directory: site

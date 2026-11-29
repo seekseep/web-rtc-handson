@@ -1,10 +1,7 @@
 /** マークダウンの YAML フロントマターを扱うヘルパー。 */
 
 function parseScalar(val) {
-  if (
-    (val.startsWith('"') && val.endsWith('"')) ||
-    (val.startsWith("'") && val.endsWith("'"))
-  ) {
+  if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
     return val.slice(1, -1);
   }
   if (val === 'true') return true;
@@ -25,20 +22,14 @@ export function parseFrontmatter(content) {
   const data = {};
   let currentParent = null;
   for (const line of m[1].split(/\r?\n/)) {
-    if (line.trim() === '') {
-      currentParent = null;
-      continue;
-    }
+    if (line.trim() === '') { currentParent = null; continue; }
     const nested = line.match(/^[ \t]+([\w-]+):\s*(.*)$/);
     if (nested && currentParent) {
       data[currentParent][nested[1]] = parseScalar(nested[2].trim());
       continue;
     }
     const top = line.match(/^([\w-]+):\s*(.*)$/);
-    if (!top) {
-      currentParent = null;
-      continue;
-    }
+    if (!top) { currentParent = null; continue; }
     const val = top[2].trim();
     if (val === '') {
       data[top[1]] = {};

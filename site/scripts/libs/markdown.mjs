@@ -17,8 +17,7 @@ export function extractDescription(content) {
     if (/^#/.test(line)) break;
     // 先頭サムネなど画像だけの行は description に使わない（本文冒頭は
     // `![alt](./images/00-thumbnail.svg)` で始まる規約のため、次の段落まで読み飛ばす）。
-    if (buffer.length === 0 && /^!\[[^\]]*\]\([^)]*\)\s*$/.test(line.trim()))
-      continue;
+    if (buffer.length === 0 && /^!\[[^\]]*\]\([^)]*\)\s*$/.test(line.trim())) continue;
     buffer.push(line.trim());
     if (buffer.join(' ').length > 160) break;
   }
@@ -43,13 +42,7 @@ function yamlEscape(s) {
 }
 
 /** Starlight 用のフロントマターブロック (末尾に空行 2 つ) を生成する。 */
-export function buildFrontmatter({
-  title,
-  description,
-  sidebarOrder,
-  sidebarLabel,
-  editUrl,
-}) {
+export function buildFrontmatter({ title, description, sidebarOrder, sidebarLabel, editUrl }) {
   const lines = ['---'];
   lines.push(`title: ${yamlEscape(title)}`);
   if (description) lines.push(`description: ${yamlEscape(description)}`);

@@ -3,8 +3,9 @@
 # 同じパソコンに住所が 3 つあり、それぞれ通じる相手が違うことを見せる。
 # 色はデモの候補タグ（host 灰 / srflx 青 / relay 紫）にそろえる
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(960, 420)

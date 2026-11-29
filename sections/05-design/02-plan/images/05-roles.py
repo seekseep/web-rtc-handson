@@ -2,9 +2,10 @@
 # スキーマ: CYCLE（人が頼み、AI が作り、人が判断する）＋ CONTAINER（それぞれの持ち分）
 # コードは AI に任せても、決めることは人の手元に残ることを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(1000, 440)

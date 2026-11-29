@@ -4,8 +4,9 @@
 # 6 段階を流れ図にして、どこまでがサーバー越しなのかを色で分ける。
 # 色は下のデモにそろえる（サーバー経由 = オレンジ / 直接 = グリーン）
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(960, 470)

@@ -2,9 +2,10 @@
 # スキーマ: CENTER-PERIPHERY（中心に置くものと、その外側に出すもの）
 # 見た目や時間のスリルではなく、ルールで面白くすると決めたことを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(1000, 540)

@@ -2,9 +2,10 @@
 # スキーマ: SPLITTING（2 つの経路を左右に並べる）+ SOURCE-PATH-GOAL
 # 同じ「自分 → 相手」でも、真ん中にサーバーが居るか居ないかだけが違うことを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(960, 320)

@@ -2,8 +2,9 @@
 # スキーマ: SOURCE-PATH-GOAL（相手 → サーバー + DB）+ BLOCKAGE（自分へは勝手に届かない）
 # 「保存はされている。ただし自分の画面は、こちらから取りに行くまで変わらない」を見せる
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(960, 440)

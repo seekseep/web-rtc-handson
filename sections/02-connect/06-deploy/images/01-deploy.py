@@ -1,8 +1,9 @@
 # 01-deploy.svg
 # スキーマ: SOURCE-PATH-GOAL（公開）+ LINK（2 端末が直接つながる）
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(900, 380)

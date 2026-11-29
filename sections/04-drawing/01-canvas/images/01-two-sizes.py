@@ -2,8 +2,9 @@
 # スキーマ: SCALE（同じものが大きさ違いで現れる）+ PART-WHOLE（1 枚のキャンバスが 2 つの大きさを持つ）
 # この節のつまずきの「前提」だけを描く図。中の解像度は固定、見た目だけが端末で変わる。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE, INK_SCALE
 
 c = Canvas(960, 470)

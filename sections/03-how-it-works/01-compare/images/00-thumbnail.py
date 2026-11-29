@@ -2,8 +2,9 @@
 # スキーマ: SCALE（「他人の変更がどこまで届くか」が 4 段階で上がる）+ SPLITTING（横に並べる）
 # どの段でも両端にいるのは自分と相手の 2 台。あいだに何が居るかだけが違う
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(960, 346)

@@ -96,9 +96,7 @@
       root.innerHTML =
         '<div class="quiz-screen quiz-start">' +
         '<p class="quiz-kicker">確認クイズ</p>' +
-        '<p class="quiz-lead">全 ' +
-        total +
-        ' 問。⭕❌で答えてください。</p>' +
+        '<p class="quiz-lead">全 ' + total + ' 問。⭕❌で答えてください。</p>' +
         recordLine(rec) +
         '<div class="quiz-actions">' +
         '<button type="button" class="quiz-btn quiz-btn-primary" data-act="start">スタート</button>' +
@@ -112,33 +110,11 @@
       var isLast = i === total - 1;
       root.innerHTML =
         '<div class="quiz-screen quiz-question">' +
-        '<p class="quiz-progress">問 ' +
-        (i + 1) +
-        ' / ' +
-        total +
-        '</p>' +
-        '<p class="quiz-text">' +
-        esc(q.text) +
-        '</p>' +
+        '<p class="quiz-progress">問 ' + (i + 1) + ' / ' + total + '</p>' +
+        '<p class="quiz-text">' + esc(q.text) + '</p>' +
         '<div class="quiz-choices">' +
-        '<button type="button" class="quiz-choice' +
-        (picked === 'o' ? ' is-selected' : '') +
-        '" data-act="pick" data-val="o" aria-pressed="' +
-        (picked === 'o') +
-        '" aria-label="' +
-        LABEL.o +
-        '">' +
-        SVG.o +
-        '</button>' +
-        '<button type="button" class="quiz-choice' +
-        (picked === 'x' ? ' is-selected' : '') +
-        '" data-act="pick" data-val="x" aria-pressed="' +
-        (picked === 'x') +
-        '" aria-label="' +
-        LABEL.x +
-        '">' +
-        SVG.x +
-        '</button>' +
+        '<button type="button" class="quiz-choice' + (picked === 'o' ? ' is-selected' : '') + '" data-act="pick" data-val="o" aria-pressed="' + (picked === 'o') + '" aria-label="' + LABEL.o + '">' + SVG.o + '</button>' +
+        '<button type="button" class="quiz-choice' + (picked === 'x' ? ' is-selected' : '') + '" data-act="pick" data-val="x" aria-pressed="' + (picked === 'x') + '" aria-label="' + LABEL.x + '">' + SVG.x + '</button>' +
         '</div>' +
         '<div class="quiz-nav">' +
         '<button type="button" class="quiz-btn" data-act="prev">前へ</button>' +
@@ -155,17 +131,9 @@
       for (var i = 0; i < total; i++) {
         var correct = answers[i] === questions[i].answer;
         rows +=
-          '<li class="quiz-result-row ' +
-          (correct ? 'is-correct' : 'is-wrong') +
-          '">' +
-          '<span class="quiz-result-text">' +
-          esc(questions[i].text) +
-          '</span>' +
-          '<span class="quiz-result-mark" aria-label="正解: ' +
-          LABEL[questions[i].answer] +
-          '">' +
-          SVG[questions[i].answer] +
-          '</span>' +
+          '<li class="quiz-result-row ' + (correct ? 'is-correct' : 'is-wrong') + '">' +
+          '<span class="quiz-result-text">' + esc(questions[i].text) + '</span>' +
+          '<span class="quiz-result-mark" aria-label="正解: ' + LABEL[questions[i].answer] + '">' + SVG[questions[i].answer] + '</span>' +
           '</li>';
       }
       var prev = loadRecord();
@@ -174,15 +142,9 @@
       root.innerHTML =
         '<div class="quiz-screen quiz-result">' +
         '<p class="quiz-kicker">結果</p>' +
-        '<p class="quiz-score"><strong>' +
-        s +
-        '</strong> / ' +
-        total +
-        ' 問正解</p>' +
+        '<p class="quiz-score"><strong>' + s + '</strong> / ' + total + ' 問正解</p>' +
         recordLine(prev) +
-        '<ul class="quiz-result-list">' +
-        rows +
-        '</ul>' +
+        '<ul class="quiz-result-list">' + rows + '</ul>' +
         '<div class="quiz-actions">' +
         '<button type="button" class="quiz-btn quiz-btn-primary" data-act="retry">もう一度挑戦する</button>' +
         '</div>' +

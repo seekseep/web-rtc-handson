@@ -40,8 +40,7 @@ export default function remarkCallout() {
 
       // `:::danger[タイトル]` の `[タイトル]` 部分（directiveLabel）を見出しとして取り出す。
       const labelIndex = node.children.findIndex(
-        (child) =>
-          child.type === 'paragraph' && child.data && child.data.directiveLabel,
+        (child) => child.type === 'paragraph' && child.data && child.data.directiveLabel,
       );
       let titleChildren = null;
       if (labelIndex !== -1) {

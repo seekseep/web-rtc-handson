@@ -19,8 +19,7 @@
 /** ノード配下のテキスト（text / inlineCode）を素朴に連結する。 */
 function toText(node) {
   if (!node) return '';
-  if (node.type === 'text' || node.type === 'inlineCode')
-    return node.value || '';
+  if (node.type === 'text' || node.type === 'inlineCode') return node.value || '';
   if (!Array.isArray(node.children)) return '';
   return node.children.map(toText).join('');
 }
@@ -37,14 +36,7 @@ function visit(node, callback) {
 const MARKER = /\s*[\[（(]\s*([oxOX◯○●×✕✗])\s*[\]）)]\s*$/;
 
 function normalizeAnswer(mark) {
-  if (
-    mark === 'o' ||
-    mark === 'O' ||
-    mark === '◯' ||
-    mark === '○' ||
-    mark === '●'
-  )
-    return 'o';
+  if (mark === 'o' || mark === 'O' || mark === '◯' || mark === '○' || mark === '●') return 'o';
   return 'x';
 }
 

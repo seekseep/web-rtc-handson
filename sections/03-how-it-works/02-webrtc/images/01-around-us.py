@@ -2,9 +2,10 @@
 # スキーマ: MERGING（用途はバラバラでも、下にあるものは 1 つ）
 # 身近なサービスと、今回のお絵かきが、同じ土台に乗っていることを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(960, 348)

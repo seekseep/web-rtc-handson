@@ -2,9 +2,10 @@
 # スキーマ: SOURCE-PATH-GOAL + SCALE（遊びの芯から 4 段で育てる）＋ PART-WHOLE（ロジックと装飾）
 # ロジックを先に動かし、装飾はあとから足すことを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(1120, 420)

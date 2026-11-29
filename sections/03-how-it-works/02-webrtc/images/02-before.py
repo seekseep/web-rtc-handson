@@ -2,9 +2,10 @@
 # スキーマ: FORCE:BLOCKAGE（以前）× 通る（いま）を左右に並べる SPLITTING
 # 「使う人に入れてもらう」という壁が消えたことを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(960, 330)

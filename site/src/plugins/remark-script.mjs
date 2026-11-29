@@ -42,10 +42,7 @@ export default function remarkScript() {
       };
 
       node.type = 'runnableScript';
-      node.data = {
-        hName: 'div',
-        hProperties: { className: ['runnable-script'] },
-      };
+      node.data = { hName: 'div', hProperties: { className: ['runnable-script'] } };
       node.children = [code, runner];
     });
   };

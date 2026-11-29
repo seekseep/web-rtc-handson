@@ -2,9 +2,10 @@
 # スキーマ: BALANCE（オリジナリティと難しさの引っぱり合い）
 # 工夫を足すほど難しくなるので、要件がつり合う場所で止めることを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(980, 360)

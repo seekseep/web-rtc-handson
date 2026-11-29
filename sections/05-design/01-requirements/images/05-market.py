@@ -2,9 +2,10 @@
 # スキーマ: CONTAINER + NEAR-FAR（四角いマスとマスなしばかりの棚の外に、六角形だけが無い）
 # 似たアプリを調べると、まだ誰も作っていない場所が見えてくることを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE, INK_SCALE
 
 c = Canvas(1100, 470)

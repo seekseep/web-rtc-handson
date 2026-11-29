@@ -2,9 +2,10 @@
 # スキーマ: LINK（2 台が直接つながる）
 # この節の答えを 1 行で見せる。「映像・音声・データを、相手へ直接」
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas
 
 c = Canvas(900, 300)

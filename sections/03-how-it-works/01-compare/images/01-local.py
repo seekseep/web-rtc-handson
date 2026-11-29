@@ -2,8 +2,9 @@
 # スキーマ: CONTAINER（自分のパソコンの中で完結）+ BLOCKAGE（外へ出て行かない）
 # 「相手がいない」ことを、箱の外に置いた相手と ✕ で見せる
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(960, 352)

@@ -2,9 +2,10 @@
 # スキーマ: BLOCKAGE（通れない場所をどこに置くか）
 # 通れないマスは見た目もルールも増えるが、マスの間の壁ならどちらも変わらないことを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(1000, 440)

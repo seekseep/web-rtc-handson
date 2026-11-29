@@ -4,9 +4,10 @@
 # 盤面は頂点が上の六角形 2 段。上の段が赤、下の段が青。◆ のスイッチは赤の通り道、◆ の壁は青の通り道にある
 
 import math
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE, INK_SCALE
 
 c = Canvas(1340, 450)

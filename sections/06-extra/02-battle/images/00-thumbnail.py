@@ -1,9 +1,10 @@
 # 00-thumbnail.svg
 # スキーマ: COUNTERFORCE（2 人が同じ盤面を押し合う）+ BALANCE（取った割合が釣り合う）
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(900, 300)

@@ -2,8 +2,9 @@
 # スキーマ: SOURCE-PATH-GOAL（画面の px → 割合 → 中の座標）+ LINK（割合が 2 つの大きさを結ぶ）
 # 01-two-sizes.svg で見せた前提の続き。割り戻しの途中に「割合」が挟まることを見せる。
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE, INK_SCALE
 
 c = Canvas(960, 410)

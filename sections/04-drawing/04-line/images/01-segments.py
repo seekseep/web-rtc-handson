@@ -1,8 +1,9 @@
 # 01-segments.svg
 # スキーマ: PART-WHOLE（曲線＝直線の集まり）+ SOURCE-PATH-GOAL（1 本ごとに送る）
 
+import pathlib
 import sys
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(900, 360)

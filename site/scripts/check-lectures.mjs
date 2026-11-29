@@ -3,8 +3,8 @@
  * LECTURE.md の `:::code{filepath=... offset=...}` が、example/ の実ファイルの
  * 該当行と一致しているかを検査する。
  *
- * 本文にコードを書き写している唯一の場所がこのディレクティブなので（::codeview /
- * ::preview は実ファイルから生成される）、example/ を直したときにここだけ
+ * 本文にコードを書き写している唯一の場所がこのディレクティブなので（::diff / ::tree /
+ * ::codeview / ::preview は実ファイルから生成される）、example/ を直したときにここだけ
  * 取り残されるのを防ぐ。
  *
  * - 通常のブロック … offset 行目から、本文の内容がそのまま現れるか
@@ -17,12 +17,24 @@
 import { glob, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import {
-  lecturesWithExample,
-  readCodeviewBase,
-  resolveBaseLecture,
-} from './libs/lecture-base.mjs';
+import { previousProjectLecture } from './libs/lectures.mjs';
 import { ROOT } from './libs/paths.mjs';
+
+// 行頭から行末までが `::tree` 単独行であること（sentinels.mjs の TREE_RE と同じ形）。
+const TREE_LINE_RE = /^::tree(?:\[[^\]]*\])?(?:\{([^}]*)\})?\s*$/m;
+
+/**
+ * 差分の「旧」側の節（`sections/<sec>/<lec>`）。無ければ null。
+ * `::tree` / `::diff` と同じ相手を見る: 既定は libs/lectures.mjs の previousProjectLecture（章はまたぐ）で、
+ * 本文の `::tree{from="..."}` があればそちら（`from="none"` は比べる相手なし）。
+ */
+function baseLectureOf(lectureRel, body) {
+  const m = body.match(TREE_LINE_RE);
+  const from = m && (m[1] || '').match(/from\s*=\s*"([^"]*)"/)?.[1];
+  if (from === 'none') return null;
+  if (from) return 'sections/' + from.replace(/^\/+|\/+$/g, '').replace(/^sections\//, '');
+  return previousProjectLecture(lectureRel);
+}
 
 const BLOCK =
   /^:::code(?:\[[^\]]*\])?\{([^}]*)\}\s*\n\n?```(\w+)\n([\s\S]*?)```\s*\n\n?:::/gm;
@@ -31,7 +43,7 @@ const BLOCK =
 async function allLectures() {
   const found = [];
   for await (const hit of glob('sections/*/*/LECTURE.md', { cwd: ROOT })) {
-    found.push(path.dirname(hit));
+    found.push(path.dirname(hit).split(path.sep).join('/'));
   }
   return found.sort();
 }
@@ -59,7 +71,6 @@ function firstMismatch(actual, lines, offset) {
   return null;
 }
 
-const withExample = await lecturesWithExample();
 const problems = [];
 let checked = 0;
 
@@ -68,15 +79,8 @@ for (const lectureRel of await allLectures()) {
   if (!md) continue;
   const body = md.join('\n');
 
-  // 差分の「旧」側。既定は example を持つ節のうち 1 つ前のもの（章はまたぐ）で、
-  // LECTURE.md の `::codeview{base="..."}` があればそちらを使う（`::codeview` の
-  // 差分ビューと同じ相手を見る）。
-  const previousRel = resolveBaseLecture(
-    withExample,
-    lectureRel,
-    readCodeviewBase(body),
-    lectureRel,
-  );
+  // 差分の「旧」側（::tree / ::diff と同じ相手）。
+  const previousRel = baseLectureOf(lectureRel, body);
 
   for (const m of body.matchAll(BLOCK)) {
     const attrs = Object.fromEntries(

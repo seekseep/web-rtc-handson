@@ -2,9 +2,10 @@
 # スキーマ: CONTAINER + BLOCKAGE（1 人で作るという枠が、3 つの制約を生む）
 # 技術的な制約ではなく「自分の手持ちから来る制約」であることを見せる
 
+import pathlib
 import sys
 
-sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
+sys.path.insert(0, str(next(p / ".claude/skills/genfig" for p in pathlib.Path(__file__).resolve().parents if (p / ".claude/skills/genfig").is_dir())))
 from genfig import Canvas, PALETTE
 
 c = Canvas(1040, 430)

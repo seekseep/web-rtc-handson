@@ -1,33 +1,38 @@
 /**
- * `::::editor{title="..." zip="URL" open="main.js" diff="02-connect/01-light"}` コンテナ
- * ディレクティブを、簡易エディタ UI `<section class="editor">`（左=ファイル一覧・右=コード）
- * に変換する remark プラグイン。
+ * `::::editor{title="..." zip="URL" open="main.js"}` コンテナディレクティブを、簡易エディタ UI
+ * `<section class="editor">`（左=ファイル一覧・右=コード）に変換する remark プラグイン。
  *
  * 属性:
  *   title … ヘッダの文言（省略時は「このステップの完成例」）
  *   zip   … ZIP ダウンロードボタンのリンク先。省略するとボタンを出さない（デモなど配布物が無い場合）
  *   open  … 最初に開くファイル名（省略時は先頭）
- *   diff  … 差分の相手（`<sec>/<lec>`）。あるときだけ「前の節との差分」ボタンを出す
  *
  * コンテナの中身は sync-lectures.mjs（libs/sentinels.mjs）が実ファイルから生成した
- * コードフェンス。各 fence の meta に `data-file="<相対パス>"` と `data-view="code|diff"` が
- * 付いていて、1 ファイルにつき「完成例」と「差分」の 2 本が来る（変えていないファイルは
- * 完成例だけ）。このプラグインは:
- *   - meta から data-file / data-view を読んで取り除く。残りは Expressive Code 宛ての
- *     指定（frame / lang / startLineNumber）なのでそのまま渡す
- *   - 左のファイル切り替えボタン、右のコードペイン（ファイル × ビュー）を組み立てる
- *   - ヘッダにビュー切り替え・全画面・ZIP ダウンロードのボタンを付ける
- * 切り替えの挙動は site/src/scripts/editor-client.js（全ページに inline 注入）。
+ * コードフェンス（各 fence の meta に `data-file="<相対パス>"`）。このプラグインは:
+ *   - 各コードフェンスからファイル名を読み取り（meta は消して Expressive Code の枠を出さない）
+ *   - 左のファイル切り替えボタン、右のコードペインを組み立てる
+ *   - ヘッダに ZIP ダウンロードボタンを付ける
+ * tree="true" のときは、フォルダとファイルにアイコンを付けてツリーのように並べる。
+ * ヘッダには「全画面」ボタンを付ける（押したときの挙動は editor-client.js）。
+ * タブ切り替えの挙動は site/src/scripts/editor-client.js（全ページに inline 注入）。
  * 装飾は site/src/styles/editor.css。
  *
  * NOTE: 中で ZIP ボタンを自前生成するため remark-download には依存しない。
  * コンテナは 4 コロン（::::）で開く（中にコードフェンスを含むため 3 コロンでもよいが統一）。
  */
 
+import { platformZips } from './lib/platform-zip.mjs';
+
 const NAME = 'editor';
-const FILE_META_RE = /\s*data-file="([^"]*)"/;
-const VIEW_META_RE = /\s*data-view="([^"]*)"/;
+const FILE_META_RE = /data-file="([^"]*)"/;
+// 積み上げ方式で、このレクチャーで足した（added）・変えた（changed）ファイルに付く印
+const STATUS_META_RE = /data-status="(added|changed)"/;
+const STATUS_LABEL = { added: '作成', changed: '変更' };
 const DEFAULT_TITLE = 'このステップの完成例';
+
+// 一覧に出す名前。Office マクロ系の vba/ ・ gas/ は、どちらの環境かを本文で選んでいるので出さない。
+// （data-file には元のパスを残す。環境の出し分けと syncEditors がそれを見る）
+const displayName = (file) => file.replace(/^(vba|gas)\//, '');
 
 function visit(node, callback) {
   if (!node || !Array.isArray(node.children)) return;
@@ -49,17 +54,24 @@ function text(value) {
   return { type: 'text', value };
 }
 
-/** remark-download と同じ見た目の ZIP ダウンロードボタンを作る。 */
+/**
+ * remark-download と同じ見た目の ZIP ダウンロードボタンを作る。
+ * 環境ごとの ZIP があるときは両方作り、選んでいる環境のほうだけを見せる（platform.css）。
+ */
 function downloadButton(zipUrl) {
+  const variants = platformZips(zipUrl);
+  if (variants) {
+    return el('span', ['download-buttons'], variants.map((v) => singleButton(v.url, `platform-only--${v.platform}`)));
+  }
+  return singleButton(zipUrl);
+}
+
+function singleButton(zipUrl, extraClass) {
   return {
     type: 'element',
     data: {
       hName: 'a',
-      hProperties: {
-        className: ['download-button'],
-        href: zipUrl,
-        download: true,
-      },
+      hProperties: { className: ['download-button', ...(extraClass ? [extraClass] : [])], href: zipUrl, download: true },
     },
     children: [
       el('span', ['download-button__icon'], [], { 'aria-hidden': 'true' }),
@@ -68,17 +80,21 @@ function downloadButton(zipUrl) {
   };
 }
 
-/** 「前の節との差分」の切り替えボタン。押した結果は .editor[data-view] に出る。 */
-function diffButton(baseLabel) {
+/** ツリーの行の頭に置くアイコン（絵は editor.css の mask で描く） */
+function icon(kind) {
+  return el('span', ['editor__icon', `editor__icon--${kind}`], [], { 'aria-hidden': 'true' });
+}
+
+/** ヘッダの「全画面」ボタン。押したときの挙動は editor-client.js */
+function fullscreenButton() {
   return el(
     'button',
-    ['editor__action', 'editor__diff'],
-    [text('前の節との差分')],
-    {
-      type: 'button',
-      'aria-pressed': 'false',
-      title: `${baseLabel} との差分を出す`,
-    },
+    ['editor__fullscreen'],
+    [
+      el('span', ['editor__fullscreen-icon'], [], { 'aria-hidden': 'true' }),
+      el('span', ['editor__fullscreen-label'], [text('全画面')]),
+    ],
+    { type: 'button', 'aria-pressed': 'false', title: '全画面で開く' },
   );
 }
 
@@ -90,123 +106,81 @@ export default function remarkEditor() {
 
       const attrs = node.attributes || {};
       const zipUrl = attrs.zip;
-      const baseLabel = attrs.diff;
 
-      // コードフェンスをファイル名でまとめる（1 ファイルに完成例と差分の 2 本が来る）。
-      const names = [];
-      const byName = new Map();
-      node.children
-        .filter((c) => c.type === 'code')
-        .forEach((code, i) => {
-          const meta = code.meta || '';
-          const fm = meta.match(FILE_META_RE);
-          const vm = meta.match(VIEW_META_RE);
-          const name = fm ? fm[1] : code.lang || `file${i}`;
-          const view = vm && vm[1] === 'diff' ? 'diff' : 'code';
-          // data-* は自前の目印なので落とす。残りは Expressive Code 宛てなので通す。
-          const rest = meta
-            .replace(FILE_META_RE, '')
-            .replace(VIEW_META_RE, '')
-            .trim();
-          code.meta = rest || null;
-          if (!byName.has(name)) {
-            byName.set(name, {});
-            names.push(name);
-          }
-          byName.get(name)[view] = code;
-        });
+      // コードフェンスを集め、ファイル名を取り出す。
+      const codeNodes = node.children.filter((c) => c.type === 'code');
+      const files = [];
+      codeNodes.forEach((code, i) => {
+        const m = (code.meta || '').match(FILE_META_RE);
+        const name = m ? m[1] : code.lang || `file${i}`;
+        const status = (code.meta || '').match(STATUS_META_RE)?.[1];
+        // Expressive Code にファイル名枠を出させない。足した行の印（ins=）だけは残す
+        code.meta = (code.meta || '').replace(FILE_META_RE, '').replace(STATUS_META_RE, '').trim() || null;
+        files.push({ name, code, status });
+      });
 
       // デフォルトで開くファイル（open 属性で指定）。無ければ先頭。
-      let activeIndex = attrs.open ? names.indexOf(attrs.open) : -1;
+      let activeIndex = attrs.open ? files.findIndex((f) => f.name === attrs.open) : -1;
       if (activeIndex === -1) activeIndex = 0;
 
-      const fileButtons = names.map((name, i) =>
-        el(
-          'button',
-          ['editor__file', ...(i === activeIndex ? ['is-active'] : [])],
-          [text(name)],
-          {
-            type: 'button',
-            'data-file': name,
-            // 差分ビューのとき、変えたファイルに印を付けるための目印。
-            ...(baseLabel && byName.get(name).diff
-              ? { 'data-changed': 'true' }
-              : {}),
-          },
-        ),
-      );
-
-      const panes = [];
-      names.forEach((name, i) => {
-        const active = i === activeIndex ? ['is-active'] : [];
-        const found = byName.get(name);
-        if (found.code) {
-          panes.push(
-            el('div', ['editor__pane', ...active], [found.code], {
-              'data-file': name,
-              'data-view': 'code',
-            }),
-          );
+      // tree="true" のとき（積み上げ方式の handson/ 全体）は、フォルダの見出しを挟んでツリーのように並べる。
+      // ファイルは並び順のまま渡ってくる（フォルダが先、同じフォルダの中は名前順）
+      const tree = attrs.tree === 'true';
+      const fileButtons = [];
+      const shownDirs = new Set();
+      files.forEach((f, i) => {
+        const parts = f.name.split('/');
+        if (tree) {
+          for (let d = 1; d < parts.length; d++) {
+            const dir = parts.slice(0, d).join('/');
+            if (shownDirs.has(dir)) continue;
+            shownDirs.add(dir);
+            fileButtons.push(
+              // フォルダの行はボタン。押すと中を開け閉めする（editor-client.js）
+              el(
+                'button',
+                ['editor__dir'],
+                [icon('chevron'), icon('folder'), el('span', ['editor__name'], [text(parts[d - 1])])],
+                { type: 'button', 'data-dir': dir, 'aria-expanded': 'true', style: `--depth:${d - 1}`, title: dir },
+              ),
+            );
+          }
         }
-        if (!baseLabel) return;
-        // 差分ペインは検索の対象から外す。前の節のコード（`-` 行）が索引に入ると、
-        // 古い文字列で新しい節がヒットしてしまう。
-        panes.push(
-          el(
-            'div',
-            ['editor__pane', ...active],
-            found.diff
-              ? [found.diff]
-              : [
-                  el(
-                    'p',
-                    ['editor__nochange'],
-                    [text('この節では、このファイルを変えていません。')],
-                  ),
-                ],
-            {
-              'data-file': name,
-              'data-view': 'diff',
-              'data-pagefind-ignore': 'true',
-            },
-          ),
+        fileButtons.push(
+          el('button', ['editor__file', ...(i === activeIndex ? ['is-active'] : [])], [
+            ...(tree ? [icon('file')] : []),
+            el('span', ['editor__name'], [text(tree ? parts.at(-1) : displayName(f.name))]),
+            ...(f.status ? [el('span', ['file-badge', `file-badge--${f.status}`], [text(STATUS_LABEL[f.status])])] : []),
+          ], {
+            type: 'button',
+            'data-file': f.name,
+            title: f.name,
+            ...(tree ? { style: `--depth:${parts.length - 1}` } : {}),
+          }),
         );
       });
 
-      const headerChildren = [
-        el('span', ['editor__title'], [text(attrs.title || DEFAULT_TITLE)]),
-      ];
-      if (baseLabel) headerChildren.push(diffButton(baseLabel));
-      headerChildren.push(
-        el(
-          'button',
-          ['editor__action', 'editor__fullscreen'],
-          [text('全画面')],
-          {
-            type: 'button',
-            'aria-pressed': 'false',
-            title: '全画面で表示（Esc で戻る）',
-          },
-        ),
+      const panes = files.map((f, i) =>
+        el('div', ['editor__pane', ...(i === activeIndex ? ['is-active'] : [])], [f.code], {
+          'data-file': f.name,
+        }),
       );
-      if (zipUrl) headerChildren.push(downloadButton(zipUrl));
 
-      const header = el('div', ['editor__header'], headerChildren);
-      const body = el(
-        'div',
-        ['editor__body'],
-        [
-          el('div', ['editor__files'], fileButtons),
-          el('div', ['editor__code'], panes),
-        ],
-      );
+      const actions = [];
+      if (zipUrl) actions.push(downloadButton(zipUrl));
+      actions.push(fullscreenButton());
+
+      const header = el('div', ['editor__header'], [
+        el('span', ['editor__title'], [text(attrs.title || DEFAULT_TITLE)]),
+        el('span', ['editor__actions'], actions),
+      ]);
+      const body = el('div', ['editor__body'], [
+        el('div', ['editor__files'], fileButtons),
+        el('div', ['editor__code'], panes),
+      ]);
 
       node.type = 'editorContainer';
-      node.data = {
-        hName: 'section',
-        // JS が動かない環境でも完成例が見えるよう、初期ビューを HTML 側で決めておく。
-        hProperties: { className: ['editor'], 'data-view': 'code' },
-      };
+      node.data = { hName: 'section', hProperties: { className: ['editor', ...(tree ? ['editor--tree'] : [])] } };
       node.children = [header, body];
     });
   };
