@@ -1,7 +1,9 @@
 {
   "title": "リアルタイムお絵かきハンズオン",
   "description": "PeerJS でブラウザ同士を直接つなぎ、2 つの端末でいっしょに絵を描くツールを作る",
-  "category": "web",
+  "category": "system",
+  "level": 2,
+  "audience": "JavaScript で動くものを作ったことがあり、リアルタイム通信を試したい人",
   "tags": [],
   "publishedAt": "2026-09-03",
   "visibility": "public",
