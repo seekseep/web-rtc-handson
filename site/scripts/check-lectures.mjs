@@ -14,11 +14,19 @@
  * インデントの差は無視して比較する（本文では周囲のインデントを落として書くため）。
  */
 
+import { globSync } from 'node:fs';
 import { glob, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import { previousProjectLecture } from './libs/lectures.mjs';
-import { ROOT } from './libs/paths.mjs';
+
+/** リポジトリのルート。 */
+const ROOT = path.resolve(import.meta.dirname, '..', '..');
+
+/** example/ を持つ、直前の節（`sections/<sec>/<lec>`）。無ければ null。 */
+function previousProjectLecture(lectureRel) {
+  const all = globSync('sections/*/*/example', { cwd: ROOT }).map((rel) => path.dirname(rel).split(path.sep).join('/')).sort();
+  return all.filter((rel) => rel < lectureRel).at(-1) ?? null;
+}
 
 // 行頭から行末までが `::tree` 単独行であること（sentinels.mjs の TREE_RE と同じ形）。
 const TREE_LINE_RE = /^::tree(?:\[[^\]]*\])?(?:\{([^}]*)\})?\s*$/m;

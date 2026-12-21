@@ -4,6 +4,7 @@
 
 PeerJS でブラウザ同士を直接つなぎ、2 つの端末でいっしょに絵を描くツールを作る（リアルタイムお絵かきハンズオン）のハンズオン教材。
 handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を使っている。
+サイトの部品と、`sections/` をページにする処理は、パッケージ [handson-kit](https://github.com/seekseep/handson-kit) にある。
 
 - 作るもの: 02 章で「ボタンを押すと相手の画面の丸が光る」アプリ、04 章でリアルタイムお絵かきツール。
   どちらも Netlify Drop で公開して 2 台の端末で動かす。03 章（仕組みの解説）と 05 章（アプリの設計）はコードの無い章、
@@ -12,10 +13,10 @@ handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を
   つなぐ相手を見つけるのは PeerJS Cloud
 - 節の形は example 方式。動くコードは各節の `example/`（`index.html`・`style.css`・`main.js`）に置く。
   `::diff` は `::diff{file="example/main.js"}` のように `example/` から書く。解説用の小さなデモは `demos/<name>/`
-- 配布 ZIP を展開したときのフォルダ名は、どの節でも `app/`（`site/scripts/build-downloads.mjs`）
+- 配布 ZIP を展開したときのフォルダ名は、どの節でも `app/`（`site/astro.config.mjs` の `zipRoot`）
 - 章の最初で別のアプリを作り始める節（02-connect/01-light・04-drawing/01-canvas・06-extra/02-battle）は、
   前の節と比べないよう `::tree{from="none"}`・`::diff{file="..." from="none"}` と書く（このリポジトリで足した指定。
-  `site/scripts/libs/project-diff.mjs`）。この 3 節には「この節を始めるときのファイル」を置かない
+  handson-kit がする）。この 3 節には「この節を始めるときのファイル」を置かない
 - 本文に手で書いた `:::code{filepath=... offset=...}` は、`cd site && pnpm run check-lectures` で `example/` の
   実ファイルとずれていないかを確かめる（デプロイのワークフローでも走る）
 - `apps/light`・`apps/draw`・`apps/battle` は完成サンプル。それぞれ 02-connect/06-deploy・04-drawing/08-deploy・
@@ -51,7 +52,7 @@ handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を
 書き方の一覧は handson-builder の `references/conventions.md`。よく使うもの:
 
 - コードの変更は `::diff{file="src/main.js"}` で示す。前の節の同じファイルとの差分を実ファイルから生成する
-  （`site/scripts/libs/project-diff.mjs`）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
+  （handson-kit がする）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
   - `::diff` は先頭に「`src/main.js` を変更する」の見出しを自動で付ける（前の節に無ければ「作成する」、
     消したなら「削除する」）。本文に見出しと重なる文は書かない
   - 本文のコマンドが作ったファイルに手で書き足すときは、コマンドの直後のファイルを節の `generated/<file>` に置き、
@@ -68,7 +69,7 @@ handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を
 ```sh
 cd site
 pnpm install
-pnpm run dev      # http://localhost:4321（predev で previews / sync / downloads が走る）
+pnpm run dev      # http://localhost:4321（sections/ の変更もすぐ出る）
 pnpm run build    # 本番ビルド
 ```
 
@@ -77,7 +78,7 @@ pnpm run build    # 本番ビルド
 
 ## サイトへの公開ルール
 
-- frontmatter に `docs: true` を持つマークダウンだけが `site/scripts/sync-lectures.mjs` に拾われる
+- frontmatter に `docs: true` を持つマークダウンだけがサイトに載る
 - 文章は必ず `sections/` 側に書く。`site/src/content/docs/` は自動生成なので直接編集しない
-- 相対リンクは sync スクリプトが自動変換する（他の節 → サイト内 URL、ソースコード → GitHub blob、
+- 相対リンクは handson-kit が自動変換する（他の節 → サイト内 URL、ソースコード → GitHub blob、
   画像 → GitHub raw、`./project.zip` → その節の ZIP、`./start.zip` → 前の節の ZIP）
